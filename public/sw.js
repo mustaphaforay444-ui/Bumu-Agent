@@ -1,6 +1,6 @@
-const CACHE_NAME = 'bumu-agent-portal-v3';
-const BASE_PATH = '/Bumu/';
-const APP_SHELL = [`${BASE_PATH}`, `${BASE_PATH}index.html`];
+const CACHE_NAME = 'bumu-agent-portal-v4';
+const BASE_PATH = new URL(self.registration.scope).pathname;
+const APP_SHELL = [BASE_PATH, `${BASE_PATH}index.html`, `${BASE_PATH}manifest.webmanifest`];
 
 const isSameOrigin = (request) => new URL(request.url).origin === self.location.origin;
 const isFreshAsset = (request) => {
